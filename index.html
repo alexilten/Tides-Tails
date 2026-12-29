@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#342e26">
+  <title>Tides &amp; Tails · Driftwood Run</title>
+  <meta name="description" content="Run the Santa Barbara coast with Denali and Truckee. Jump driftwood, ride waves and catch sand crabs in this free 3D browser game.">
+  <meta property="og:title" content="Tides &amp; Tails · Driftwood Run">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Two dogs. One California cove. Play in a desktop browser with a keyboard and mouse or gamepad.">
+  <meta property="og:image" content="https://alexilten.github.io/Tides-Tails/driftwood-run.jpg">
+  <meta property="og:image:alt" content="Denali and Truckee on the sand at the start of Driftwood Run">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/mark-DhepbmZZ.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index--xeyJnF3.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-D3XaaIrd.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BH6IrzUB.css">
+</head>
+<body>
+  <main id="game" aria-label="Tides and Tails, Sand Crab Cove">
+    <canvas id="world" tabindex="0" aria-label="Sand Crab Cove. Use WASD to move Denali, move the mouse to look, and press Space to jump. Aim the reticle and right-click to send Truckee. Press Q to open the Quest Log."></canvas>
+    <div id="hud" hidden>
+      <section class="chart" aria-label="Cove minimap">
+        <div class="compass"><canvas id="map" width="320" height="320"></canvas><span class="north">N</span></div>
+      </section>
+      <section class="mission" aria-label="Current objective">
+        <div class="brush"><span class="mission-icon" data-icon="crab"></span>
+          <div><h1>Find 5 Sand Crabs</h1><p>Aim at a burrow. Right-click to scout.</p></div>
+        </div>
+        <div class="counter" aria-live="polite"><i data-icon="crab"></i><b><strong id="count">0</strong> <span>/</span> 5</b></div>
+      </section>
+      <div class="team">
+      <section class="dog" aria-label="Denali, trail leader">
+        <div class="portrait"><canvas id="portrait" width="160" height="160"></canvas></div>
+        <div class="dog-info"><strong><i data-icon="paw"></i>Denali</strong><div class="bar"></div></div>
+      </section>
+      <section class="dog" aria-label="Truckee, scout">
+        <div class="portrait"><canvas id="scout-portrait" width="160" height="160"></canvas></div>
+        <div class="dog-info"><strong><i data-icon="paw"></i>Truckee</strong><div class="bar"></div></div>
+      </section>
+      </div>
+      <div class="controls" aria-label="Exploration controls">
+        <span id="move-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Walk</span><span class="divider"></span>
+        <span id="look-hint"><i data-icon="mouse"></i> Mouse look</span>
+        <span class="divider keyboard-only"></span><span class="keyboard-only"><kbd>Space</kbd> Jump</span>
+        <span class="divider keyboard-only"></span><span class="keyboard-only"><kbd>Q</kbd> Quest Log</span>
+        <span class="divider"></span><button id="pause-button"><kbd>Esc</kbd> Pause</button>
+      </div>
+      <div id="scout-status" role="status" hidden></div>
+      <span id="sand-marker" hidden>?</span>
+      <div id="found" role="status" hidden><i data-icon="crab"></i><div>Discovery Found: <strong>Sand Crab</strong></div></div>
+      <div id="inspect" hidden>
+        <span id="escape">
+          <svg aria-hidden="true" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" pathLength="100" stroke-dasharray="100" /></svg>
+          <i data-icon="crab"></i>
+        </span>
+        <div><div class="catch-action">Hold <kbd>E</kbd> <span id="inspect-text">Catch sand crab</span></div>
+          <div class="catch-track"><span id="progress"></span></div>
+        </div>
+      </div>
+      <aside id="card" role="status" hidden>
+        <i data-icon="crab"></i>
+        <div><small>Caught · Added to Quest Log</small><strong>Sand Crab</strong>
+          <p>Habitat · Wet shoreline</p><p>Sand Crab Cove · <span id="landmark"></span></p>
+        </div>
+      </aside>
+      <div id="reticle" hidden></div>
+      <div class="utilities">
+        <output id="fps" aria-label="Measured frames per second">— FPS</output>
+        <div class="tools"><button id="binoculars" title="Binoculars (B)" aria-label="Toggle binoculars" aria-pressed="false"><i data-icon="binoculars"></i></button>
+          <button id="pack" title="Quest Log (Q)" aria-label="Open Quest Log"><i data-icon="pack"></i></button>
+          <button id="scout-button" title="Scout (R1 or right-click)" aria-label="Scout with Truckee" aria-pressed="false"><i data-icon="paw"></i></button>
+        </div>
+      </div>
+    </div>
+    <section id="title" class="bookend" aria-labelledby="game-title" hidden>
+      <header>
+        <div class="edition">Santa Barbara Coast</div>
+        <h2 id="game-title">Tides <em>&amp;</em> Tails</h2>
+        <div class="subtitle">Level 1 <span>·</span> Driftwood Run</div>
+      </header>
+      <div class="menu-actions">
+        <button id="start" class="gold"><i data-icon="paw"></i>Play Driftwood Run</button>
+        <button id="tutorial">Tutorial · The Morning Haul</button>
+        <button id="meet">Meet the dogs</button>
+        <small>Press Enter or A to begin</small>
+      </div>
+    </section>
+    <section id="portraits" class="bookend" aria-label="Meet the dogs" hidden>
+      <nav aria-label="Choose a dog">
+        <button id="show-truckee" aria-pressed="true">Truckee</button>
+        <button id="show-denali" aria-pressed="false">Denali</button>
+      </nav>
+      <button id="back-title">‹ &nbsp; Back</button>
+      <small>Move the pointer to catch their eye &nbsp; · &nbsp; H hides controls</small>
+    </section>
+    <section id="pause" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+      <div class="pause-page">
+        <div class="edition">Driftwood Run</div>
+        <h2 id="pause-title">Paused</h2>
+        <button id="resume" class="gold">Resume</button>
+        <button id="restart">Restart level</button>
+        <button id="quality" aria-pressed="true">Fur detail · High</button>
+        <button id="retry">Retry checkpoint</button>
+        <button class="switch-mode">Play tutorial</button>
+        <button id="resolution">Resolution · Auto</button>
+        <small>Press H in play to show or hide the HUD</small>
+      </div>
+    </section>
+    <section id="complete" class="bookend" aria-labelledby="complete-title" hidden>
+      <header>
+        <div class="edition"></div>
+        <h2 id="complete-title"></h2>
+        <div class="subtitle"></div>
+      </header>
+      <div class="menu-actions">
+        <button id="replay" class="gold"><i data-icon="paw"></i>Play again</button>
+        <button id="read-journal">View Quest Log</button>
+        <button class="switch-mode">Play tutorial</button>
+      </div>
+    </section>
+    <section id="journal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="journal-title" hidden>
+      <div class="journal-page">
+        <small>Sand Crab Cove · <span id="entry-total">0 / 5</span></small>
+        <h2 id="journal-title">Quest Log</h2>
+        <p id="journal-empty">Aim at a burrow and send Truckee to dig. Hold E or the left face button to catch the crab before it burrows again.</p>
+        <ol id="entries"></ol>
+        <button id="close-journal">Back to the beach</button>
+      </div>
+    </section>
+    <div id="status" role="status">Opening Sand Crab Cove…</div>
+  </main>
+</body>
+</html>
