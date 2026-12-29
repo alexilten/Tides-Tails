@@ -13,13 +13,13 @@
   <meta property="og:image:alt" content="Denali and Truckee on the sand at the start of Driftwood Run">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/mark-DhepbmZZ.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index--xeyJnF3.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-D3XaaIrd.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BH6IrzUB.css">
+  <script type="module" crossorigin src="./assets/index-DAlE8DAk.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-Bddf2Q-E.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DDDYf8zW.css">
 </head>
 <body>
   <main id="game" aria-label="Tides and Tails, Sand Crab Cove">
-    <canvas id="world" tabindex="0" aria-label="Sand Crab Cove. Use WASD to move Denali, move the mouse to look, and press Space to jump. Aim the reticle and right-click to send Truckee. Press Q to open the Quest Log."></canvas>
+    <canvas id="world" tabindex="0" aria-label="Sand Crab Cove. Use WASD to move Denali, move the mouse to look, and press Space to jump. Aim the reticle and right-click to send Truckee. Press Q for the Quest Log, M to mute and Esc for settings."></canvas>
     <div id="hud" hidden>
       <section class="chart" aria-label="Cove minimap">
         <div class="compass"><canvas id="map" width="320" height="320"></canvas><span class="north">N</span></div>
@@ -48,6 +48,7 @@
         <span class="divider"></span><button id="pause-button"><kbd>Esc</kbd> Pause</button>
       </div>
       <div id="scout-status" role="status" hidden></div>
+      <div id="sound-notice" role="status" hidden></div>
       <span id="sand-marker" hidden>?</span>
       <div id="found" role="status" hidden><i data-icon="crab"></i><div>Discovery Found: <strong>Sand Crab</strong></div></div>
       <div id="inspect" hidden>
@@ -86,6 +87,14 @@
         <button id="meet">Meet the dogs</button>
         <small>Press Enter or A to begin</small>
       </div>
+      <button id="title-audio" aria-keyshortcuts="M" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+          <path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+          <path class="quiet" d="m16.5 9.5 5 5m0-5-5 5"/>
+        </svg>
+        <span>Play theme</span>
+      </button>
     </section>
     <section id="portraits" class="bookend" aria-label="Meet the dogs" hidden>
       <nav aria-label="Choose a dog">
@@ -96,7 +105,7 @@
       <small>Move the pointer to catch their eye &nbsp; · &nbsp; H hides controls</small>
     </section>
     <section id="pause" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
-      <div class="pause-page">
+      <div class="pause-page" id="pause-menu">
         <div class="edition">Driftwood Run</div>
         <h2 id="pause-title">Paused</h2>
         <button id="resume" class="gold">Resume</button>
@@ -105,7 +114,25 @@
         <button id="retry">Retry checkpoint</button>
         <button class="switch-mode">Play tutorial</button>
         <button id="resolution">Resolution · Auto</button>
-        <small>Press H in play to show or hide the HUD</small>
+        <button id="sound-settings" aria-controls="sound-panel">Sound settings</button>
+        <small>H to toggle the HUD &nbsp; · &nbsp; M to mute</small>
+      </div>
+      <div class="pause-page" id="sound-panel" hidden>
+        <div class="edition">Sand Crab Cove</div>
+        <h2 id="sound-title">Sound</h2>
+        <label>Music <span aria-hidden="true"></span>
+          <input type="range" id="music-level" name="music" min="0" max="100" step="5" value="65">
+        </label>
+        <label>Surf <span aria-hidden="true"></span>
+          <input type="range" id="surf-level" name="surf" min="0" max="100" step="5" value="80">
+        </label>
+        <label>Paws &amp; effects <span aria-hidden="true"></span>
+          <input type="range" id="effects-level" name="effects" min="0" max="100" step="5" value="85">
+        </label>
+        <button id="sound-mute" aria-pressed="false" aria-keyshortcuts="M">
+          <span>Mute all <kbd aria-hidden="true">M</kbd></span><span class="mute-switch" aria-hidden="true"></span>
+        </button>
+        <button id="sound-back" class="gold">Back to pause</button>
       </div>
     </section>
     <section id="complete" class="bookend" aria-labelledby="complete-title" hidden>
